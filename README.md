@@ -21,7 +21,7 @@
 | `queryProductDetailInfo` | 查商品详情与可选属性 |
 | `switchProduct` | 切换商品属性（冷热、糖度、杯型等） |
 | `previewOrder` | 预览价格、可用券，返回 `couponCodeList` |
-| `createOrder` | 创建订单（**真扣钱**，见下文「风险」） |
+| `createOrder` | 创建真实订单（下单前请确认，见下文） |
 | `queryOrderDetailInfo` | 查订单详情、取餐码 |
 | `cancelOrder` | 取消订单 |
 | `coffee_bridge_status` | 本插件自带：查桥是否连上、注册了哪些工具、Token 是否配置 |
@@ -61,6 +61,15 @@ mklink /J "%USERPROFILE%\.dsh\profiles\desktop\node_modules\dsh-coffee-bridge" "
 
 ## 配置
 
+### 第一次使用瑞幸 MCP
+
+1. 打开 [瑞幸咖啡 AI 开放平台（MCP）](https://open.lkcoffee.com/mcp)，本人登录后，在快速接入区域复制自己的 Token。
+2. 安装本插件并重启 DSH。在「设置 → 插件 → dsh-coffee-bridge」的 Token 框粘贴 Token 原文（前面不用加 `Bearer`）。瑞幸的端点已经预填，保留默认值即可。
+3. 点「保存并重连」。看到「已连接」后，插件会自动注册远程工具。第一次可在 DSH 对话里说：「帮我查一下附近的瑞幸门店，只查门店，先不要下单。」
+
+瑞幸账号的登录和验证由本人完成。请只在插件设置里填写 Token。确认门店、商品、规格和金额后，再让 AI 创建订单，付款请在瑞幸提供的页面自行确认。
+
+### 配置文件
 **Token 只放在用户层，不放包里。** 配置文件路径：
 
 ```
@@ -116,7 +125,7 @@ mklink /J "%USERPROFILE%\.dsh\profiles\desktop\node_modules\dsh-coffee-bridge" "
 2. **HTTP 路由有准入闸**。`/dsh-coffee-bridge/{state,config,reconnect}` 会优先委托宿主
    `connection.requestRejection()`（与官方 `/api` 同一套 Host/Origin + 会话鉴权口径），
    取不到该服务时，仅允许本机回环的同源请求或无来源头的本机客户端。
-3. **`createOrder` 会真下单、真扣钱**。预览（`previewOrder`）不等于下单；下单前请自己确认门店、
+3. **`createOrder` 会创建真实订单**。预览（`previewOrder`）不等于下单；下单前请自己确认门店、
    商品、规格、杯数与金额。支付环节不在本插件内，通常要你自己扫码。
 4. **不做支付、不存支付凭据**、不代付、不接入任何人的账号。你用的 Token 属于你自己。
 5. **合规自负**。远程服务由第三方提供，条款与计费以他们为准；本插件只做转发。
@@ -153,7 +162,7 @@ node dump-desc.mjs
 2. `searchProductForMcp` → 拿 `productId` / `skuCode`；
 3. `queryProductDetailInfo` + `switchProduct` → 定规格；
 4. `previewOrder` → 看金额和券；
-5. `createOrder` → 真下单（**这一步扣钱**）；
+5. `createOrder` → 创建真实订单（请先确认）；
 6. `queryOrderDetailInfo` → 取餐码；`cancelOrder` 可退单（是否可退以门店规则为准）。
 
 ---
