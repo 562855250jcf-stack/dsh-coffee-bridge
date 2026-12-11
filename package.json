@@ -1,6 +1,6 @@
 {
   "name": "dsh-coffee-bridge",
-  "version": "0.2.1",
+  "version": "0.0.1",
   "description": "Local DSH bridge that exposes a remote coffee-ordering MCP server as native DSH tools. Unofficial, self-hosted, no payment handling. · 把远程点单 MCP 接成 DSH 原生工具，带插件页状态面板。",
   "type": "module",
   "main": "./lib/index.js",

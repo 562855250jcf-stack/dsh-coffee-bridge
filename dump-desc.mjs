@@ -31,7 +31,7 @@ if (!endpoint || !token) {
 const transport = new StreamableHTTPClientTransport(new URL(endpoint), {
   requestInit: { headers: { Authorization: `Bearer ${token}` } },
 });
-const client = new Client({ name: 'dsh-coffee-bridge-dump', version: '0.2.1' }, { capabilities: {} });
+const client = new Client({ name: 'dsh-coffee-bridge-dump', version: '0.0.1' }, { capabilities: {} });
 await client.connect(transport);
 const { tools } = await client.listTools();
 for (const t of tools) {
