@@ -1,0 +1,71 @@
+{
+  "name": "dsh-coffee-bridge",
+  "version": "0.2.1",
+  "description": "Local DSH bridge that exposes a remote coffee-ordering MCP server as native DSH tools. Unofficial, self-hosted, no payment handling. · 把远程点单 MCP 接成 DSH 原生工具，带插件页状态面板。",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "client.js",
+    "cordis.patch.yml",
+    "config.example.json",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "check": "node --check lib/index.js && node --check client.js",
+    "test": "node test/smoke.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.20.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": ">=0.1.0-rc.8 <0.3.0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-tools": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.1-0"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "mcp",
+    "mcp-bridge",
+    "coffee",
+    "coffee-order"
+  ],
+  "license": "MIT",
+  "author": "dsh-coffee-bridge contributors",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/562855250jcf-stack/dsh-coffee-bridge.git"
+  },
+  "homepage": "https://github.com/562855250jcf-stack/dsh-coffee-bridge#readme",
+  "bugs": {
+    "url": "https://github.com/562855250jcf-stack/dsh-coffee-bridge/issues"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
+    }
+  }
+}

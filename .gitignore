@@ -1,0 +1,12 @@
+# 本地凭据：Token 只应存在于 ~/.dsh/coffee-bridge.json，绝不进仓库
+config.json
+# 依赖与本地运行产物
+node_modules/
+*.log
+*.log.1
+tools-cache.json
+# 编辑器 / 系统
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

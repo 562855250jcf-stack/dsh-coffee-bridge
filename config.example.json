@@ -1,0 +1,13 @@
+{
+  "endpoint": "https://gwmcp.lkcoffee.com/order/user/mcp",
+  "token": "",
+  "autoConnect": true,
+  "connectRetries": 2,
+  "connectTimeoutMs": 15000,
+  "callTimeoutMs": 30000,
+  "statusTool": true,
+  "toolPrefix": "",
+  "toolAllow": [],
+  "toolDeny": [],
+  "debug": false
+}

@@ -1,0 +1,4 @@
+# Mount the local coffee-ordering MCP bridge. The plugin registers tools at runtime.
+- insert:
+    - id: coffee-bridge
+      name: dsh-coffee-bridge
